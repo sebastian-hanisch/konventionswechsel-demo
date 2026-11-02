@@ -1,7 +1,6 @@
 # Wie lange dauert der Wechsel einer Konvention? – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-konventionswechsel-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-konventionswechsel-demo.streamlit.app/)**
 
 Drittes Stück der Reihe **Koordinationsspiele** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Vehikel: **Palettenformat.** Betriebe führen das neue Format A oder das alte B; A lohnt sich für einen Betrieb, sobald mindestens der Anteil **q** seiner Partner es führt (q < 1/2: A ist risikodominant). Jeder Betrieb prüft zu zufälligen Zeitpunkten und wählt die beste Antwort, mit Wahrscheinlichkeit **ε** stattdessen zufällig (A oder B je zur Hälfte). Die Demo rechnet **exakt**, wie lange es dauert, bis A bei „alle führen B“ als Start mindestens die Hälfte der Betriebe erreicht, **woher die Rate der exponentiellen Zunahme mit der Zahl der Betriebe kommt**, wo ein **Netz mit wenigen Partnern** (Ring, Gitter) die Zeit um viele Zehnerpotenzen verkürzt, und wie lange der **Rückwechsel** dauert.
 
@@ -145,4 +144,4 @@ Gebaut mit Streamlit, Plotly, NumPy und fpdf2.
 
 ---
 
-Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html).
+Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zur Reihe: [Koordinationsspiele: von Gleichwahl bis Kaskade](https://sebastianhanisch.net/konzepte-koordinationsspiele.html).
