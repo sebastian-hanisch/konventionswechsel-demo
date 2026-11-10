@@ -1,7 +1,7 @@
 """Exakte Wechselzeiten (Erwartungswerte), ohne Simulation.
 
 Zeit wird in Aktualisierungen JE BETRIEB gemessen (Einzelaktualisierungen geteilt durch n). Drei Rechenwege:
-  * Vollgraph, Geburts-Sterbe-Kette über die Zahl k der A-Betriebe, **im Logarithmus** (`complete_log_time`): trägt auch Zeiten wie 10^240, die sich nicht ausschreiben lassen.
+  * Vollgraph, Geburts-Sterbe-Kette über die Zahl k der A-Betriebe, **im Logarithmus** (`complete_log_time`): reicht auch für Zeiten wie 10^240, die sich nicht ausschreiben lassen.
   * Vollgraph als lineares System (`complete_linear_time`): nur ein Lehrstück und Orakel; für große n läuft es in Rundungsfehler (E7) und verweigert sich ab n > 40.
   * Beliebiges kleines Netz über alle 2^n Belegungen (`graph_exact_time`, dichtes numpy): live bis n = 12."""
 
