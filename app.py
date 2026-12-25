@@ -128,7 +128,7 @@ Start: alle führen B. **Ziel:** mindestens die Hälfte führt A. **Zeit:** Aktu
 
 $$k \sim \mathrm{Bin}\!\left(n, \tfrac{\varepsilon}{2}\right)$$
 
-3. **Die Rate.** Die Wartezeit ist ungefähr der Kehrwert der Wahrscheinlichkeit, dass $\mathrm{thr}$ Betriebe zugleich A führen. Je Betrieb wächst $\log_{10} T$ daher um die relative Entropie (Chernoff-Rate), nicht um $q\log_{10}(1/\varepsilon)$ (Experiment E2):
+3. **Die Rate.** Die Wartezeit ist ungefähr der Kehrwert der Wahrscheinlichkeit, dass $\mathrm{thr}$ Betriebe zugleich A führen. Je Betrieb wächst $\log_{10} T$ daher um die relative Entropie (Chernoff-Rate), nicht um $q\log_{10}(1/\varepsilon)$ (Experiment E2). Das setzt $q > \varepsilon/2$ voraus. Ist $q < \varepsilon/2$, bringen die Fehler allein im Mittel schon mehr als den Anteil $q$ der Betriebe auf A; dann wächst die Zeit nicht exponentiell mit $n$, und die Formel gilt nicht (die Regler erlauben das für $q < 0{,}15$):
 
 $$\frac{\mathrm{d}\,\log_{10} T}{\mathrm{d}n} \to \frac{\mathrm{KL}\!\left(q \,\Vert\, \tfrac{\varepsilon}{2}\right)}{\ln 10}, \qquad \mathrm{KL}(q\,\Vert\,p) = q\ln\frac{q}{p} + (1-q)\ln\frac{1-q}{1-p}$$
 
@@ -284,7 +284,8 @@ with tab1:
 with tab2:
     st.subheader("🔬 Experiment E2: Welche Rate?")
     rate_rows, exp_rows = _e2(settings.q)
-    st.caption(f"Zuwachs von log10 der Wechselzeit je zusätzlichem Betrieb im Vollgraph, exakt gerechnet zwischen n = {C.RATE_N_LOW} und n = {C.RATE_N_HIGH}; Schwelle q = {V.de(settings.q, 2)} aus der Seitenleiste.")
+    st.caption(f"Zuwachs von log10 der Wechselzeit je zusätzlichem Betrieb im Vollgraph, exakt gerechnet zwischen n = {C.RATE_N_LOW} und n = {C.RATE_N_HIGH}; Schwelle q = {V.de(settings.q, 2)} aus der Seitenleiste. "
+               "Die Formel gilt für q > ε/2; bei q = 0,10 und ε = 0,2 ist q = ε/2, dort ist sie 0, und das Verhältnis zur groben Erwartung wird sehr groß.")
     st.plotly_chart(Z.build_rates(rate_rows), width="stretch", key="e2_chart")
     table([{"ε": V.de(r["eps"], 2), "gemessen": V.de(r["measured"], 4), "KL(q ‖ ε/2)/ln 10": V.de(r["chernoff"], 4), "q·log10(1/ε)": V.de(r["rough"], 4), "grobe Erwartung / gemessen": V.de(r["rough_over_measured"], 2)} for r in rate_rows])
     st.markdown(f"**Abhängigkeit von ε bei festem n:** T wächst wie ε^(−a) (Steigung von ln T gegen ln(1/ε) zwischen ε = {V.de(C.EXPONENT_EPS[0], 2)} und {V.de(C.EXPONENT_EPS[1], 2)}); a liegt nahe bei der Zahl der nötigen Betriebe thr.")
@@ -417,7 +418,7 @@ $$T = \frac{1}{n}\sum_{k=0}^{m-1} \frac{1}{\pi_k\, r^{+}_k}\sum_{j=0}^{k} \pi_j$
 
 $$\pi_k \propto \binom{n}{k}\left(\frac{\varepsilon}{2}\right)^{k}\left(1-\frac{\varepsilon}{2}\right)^{n-k}, \qquad k \le \mathrm{thr}$$
 
-**Rate** (Chernoff, $n \to \infty$ mit $\mathrm{thr}/n \to q$):
+**Rate** (Chernoff, $n \to \infty$ mit $\mathrm{thr}/n \to q$, nur für $q > \varepsilon/2$; bei $q < \varepsilon/2$ wächst $T$ nicht exponentiell mit $n$):
 
 $$\frac{\log_{10} T}{n} \longrightarrow \frac{\mathrm{KL}(q \,\Vert\, \varepsilon/2)}{\ln 10}$$
 

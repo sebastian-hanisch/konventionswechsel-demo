@@ -222,3 +222,11 @@ def test_app_limits_text_and_readme_agree_on_the_assumptions():
     for phrase in ("Lernregel und Eigennutz sind Modellannahmen", "Zeit nur als Erwartungswert", "nicht gesättigt"):
         assert phrase in app
     assert "Eigennutz und die Lernregel sind Modellannahmen" in readme and "Zeiten sind Erwartungswerte" in readme and "Nicht gesättigt" in readme
+
+
+def test_the_rate_formula_needs_q_above_half_the_error_rate():
+    """Grenzen der README: bei q < ε/2 wächst die Zeit nicht exponentiell mit n, obwohl KL(q ‖ ε/2) dort positiv ist."""
+    times = [10 ** X.complete_log10(n, 0.10, 0.30) for n in (400, 800, 1600, 3200)]
+    assert all(1.8 <= t < 1.9 for t in times)
+    assert round(E.chernoff_rate(0.10, 0.30), 4) == 0.0047
+    assert E.chernoff_rate(0.10, 0.20) == 0.0
