@@ -118,6 +118,19 @@ Weiter unten: sieben Tabs mit je einem **🔬 Experiment**, die Abschnitte **�
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wie-lange-dauert-der-wechsel-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Betriebe wählen zwischen einem alten und einem neuen Format. Das neue ist besser, lohnt sich aber nur, wenn genug Partner es auch nutzen. Jeder entscheidet von Zeit zu Zeit neu: meist für das, was sich bei seinen Partnern gerade lohnt, manchmal aufs Geratewohl. Diese **Zufallswahlen** sind der einzige Anstoß. Hat jeder mit jedem zu tun, müssen viele Zufälle zusammenkommen, und die Wartezeit wächst mit der Zahl der Betriebe enorm, solange die Zufallswahlen allein nicht an die Schwelle heranreichen. Zählen nur wenige Nachbarn wie im Ring, genügt ein kleiner Anfang, der von selbst weiterwächst.
+
+Die Demo rechnet die Wartezeit aus oder simuliert sie. Alles beruht auf einer gewählten Regel, nicht auf Messungen an echten Betrieben.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wie-lange-dauert-der-wechsel-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert der Wechsel", expanded=True):
     st.markdown(
         r"""
@@ -393,6 +406,24 @@ st.markdown(
 
 st.markdown("---")
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wie-lange-dauert-der-wechsel-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $n$ Betriebe auf einem Netz, in dem jeder $d$ Partner hat, ein Schwellenanteil $q$ und eine Fehlerrate $\varepsilon$; gesucht ist die erwartete Zahl der Aktualisierungen je Betrieb, bis mindestens die Hälfte das neue Format führt. Die angegebene Wachstumsrate gilt für den Vollgraph und nur für $q > \varepsilon/2$.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n,\ d$ | Zahl der Betriebe, Zahl der Partner je Betrieb |
+| $q,\ \mathrm{thr}$ | Schwellenanteil und Schwelle (nötige Zahl der A-Partner), $\mathrm{thr} = \lceil q\,d\rceil$ |
+| $\varepsilon$ | Fehlerrate (Zufallswahl, A oder B je zur Hälfte) |
+| $k$ | Zahl der Betriebe mit A (Vollgraph) |
+| $r^{+}_k,\ r^{-}_k$ | Aufwärts- und Abwärtsrate je Einzelaktualisierung |
+| $T$ | erwartete Zahl der Aktualisierungen je Betrieb |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wie-lange-dauert-der-wechsel-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind $n$ Betriebe auf einem Netz, in dem jeder $d$ Partner hat, eine Schwelle $q$ und eine Fehlerrate $\varepsilon$; gesucht ist die erwartete Zahl der Aktualisierungen je Betrieb, bis mindestens die Hälfte das neue Format führt.
